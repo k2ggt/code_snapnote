@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapNote Code Utility 프로젝트 보고서</title>
+  <style>
+    :root {
+      --bg: #f4efe7;
+      --paper: #fffaf2;
+      --ink: #2d241d;
+      --muted: #6b5a49;
+      --line: #d8cab7;
+      --accent: #c97c5d;
+      --accent-2: #7a9e7e;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, #efe1cf 0, transparent 28%),
+        linear-gradient(180deg, #f8f1e7 0%, var(--bg) 100%);
+      line-height: 1.7;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .hero, section {
+      background: rgba(255, 250, 242, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(79, 61, 42, 0.08);
+    }
+
+    .hero {
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eadbc9;
+      color: #5d4734;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 { margin: 0 0 12px; }
+    h1 { font-size: 38px; line-height: 1.2; }
+    h2 { font-size: 26px; }
+    p { margin: 0 0 12px; }
+    section { padding: 28px; margin-bottom: 20px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: #fffdf9;
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #513c2c;
+    }
+
+    ul {
+      margin: 8px 0 0 20px;
+      padding: 0;
+    }
+
+    li { margin-bottom: 8px; }
+
+    figure {
+      margin: 18px 0 0;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #f6efe5;
+    }
+
+    figcaption {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .badge {
+      background: #f1e3d4;
+      color: #654a36;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .accent {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .accent-2 {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Project Report</div>
+      <h1>SnapNote Code Utility</h1>
+      <p>코드 작업 중 발생하는 메모, 화면 기록, 변경 이력 백업을 한 화면에서 정리하기 위해 만든 Windows용 개인 개발 보조 도구입니다.</p>
+      <div class="badge-row">
+        <span class="badge">Python + tkinter</span>
+        <span class="badge">Pillow Screenshot</span>
+        <span class="badge">PyInstaller Release</span>
+        <span class="badge">Single HTML Submission</span>
+      </div>
+    </div>
+
+    <section>
+      <h2>기획</h2>
+      <p>작은 개인 프로젝트나 과제 작업을 할 때, 코드를 수정하면서 떠오른 생각은 메모장에 따로 적고, 화면은 캡처 프로그램으로 저장하고, 실수로 덮어쓴 코드는 다시 복구하기 어려운 경우가 많았습니다.</p>
+      <p>이 프로젝트는 그런 단절을 줄이는 데 목적이 있습니다. <span class="accent">한 번의 실행으로 메모, 스크린샷, 코드 변경 백업</span>을 함께 관리해서, 작업 흐름을 끊지 않고 기록을 남길 수 있게 설계했습니다.</p>
+    </section>
+
+    <section>
+      <h2>구성물</h2>
+      <div class="grid">
+        <div class="card">
+          <strong>데스크톱 앱</strong>
+          <p>감시 폴더 설정, 메모 작성, 스크린샷 저장, 이력 확인 기능을 제공하는 메인 GUI입니다.</p>
+        </div>
+        <div class="card">
+          <strong>실행 파일</strong>
+          <p>`PyInstaller --onefile` 기반으로 Windows에서 바로 실행 가능한 EXE를 생성합니다.</p>
+        </div>
+        <div class="card">
+          <strong>저장 데이터</strong>
+          <p>메모, 스크린샷, diff, 메타데이터를 `snapnote_data` 폴더에 구조적으로 저장합니다.</p>
+        </div>
+        <div class="card">
+          <strong>문서</strong>
+          <p>README와 본 HTML 보고서를 통해 사용 방법과 구현 내용을 한 번에 확인할 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>주요 기능 목록</h2>
+      <ul>
+        <li>감시 폴더의 텍스트 기반 소스 파일을 추적하고 변경 전 내용을 자동 백업</li>
+        <li>수정 결과를 unified diff 형식으로 저장</li>
+        <li>태그를 붙여 수동 스냅샷 저장</li>
+        <li>빠른 메모를 Markdown 파일로 저장</li>
+        <li>전체 화면 스크린샷 저장</li>
+        <li>활동 이력 목록을 테이블로 조회하고 더블 클릭으로 결과물 열기</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>실현 방법</h2>
+      <p><span class="accent-2">사용 기술</span>: Python, tkinter, pathlib, threading, difflib, json, Pillow, PyInstaller</p>
+      <ul>
+        <li>GUI는 `tkinter`와 `ttk`를 사용해 Windows 기본 환경에서 별도 프레임워크 없이 동작하도록 구성했습니다.</li>
+        <li>폴더 감시는 백그라운드 스레드에서 주기적으로 파일 수정 시간을 확인하는 폴링 방식으로 구현했습니다.</li>
+        <li>코드 비교는 `difflib.unified_diff`를 이용해 사람이 읽기 쉬운 diff 파일로 저장했습니다.</li>
+        <li>스크린샷은 Pillow의 `ImageGrab`을 사용했습니다.</li>
+        <li>배포는 `PyInstaller`로 단일 EXE를 생성해 설치 부담을 줄였습니다.</li>
+      </ul>
+      <p><span class="accent-2">AI 도구 활용 과정</span>: 기능 요구사항을 정리하고 제출 양식에 맞는 README, 보고서, 릴리즈 구조를 빠르게 정돈하는 데 AI를 활용했습니다. 코드 변경 시에는 기존 구조를 유지하면서 빌드 경로, 문서, 패키징 흐름을 함께 점검하는 방식으로 사용했습니다.</p>
+    </section>
+
+    <section>
+      <h2>결과</h2>
+      <p>최종 결과물은 Windows에서 실행 가능한 EXE와 제출용 ZIP, 그리고 단일 HTML 보고서입니다. 프로그램은 코드 변경 기록, 메모 저장, 스크린샷 저장을 하나의 작업 흐름으로 제공합니다.</p>
+      <figure>
+        <img alt="SnapNote Code Utility 대표 화면 재현 이미지" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9Ijc2MCIgdmlld0JveD0iMCAwIDEyMDAgNzYwIj4KICA8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI3NjAiIGZpbGw9IiNmM2VmZTUiLz4KICA8cmVjdCB4PSIzMiIgeT0iMjgiIHdpZHRoPSIxMTM2IiBoZWlnaHQ9IjcwNCIgcng9IjIyIiBmaWxsPSIjZmZmYWYyIiBzdHJva2U9IiMyZTJhMjYiIHN0cm9rZS13aWR0aD0iNCIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4MCIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCBBcmlhbCIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFmMjkzNyI+U25hcE5vdGUgQ29kZSBVdGlsaXR5PC90ZXh0PgogIDxyZWN0IHg9IjYwIiB5PSIxMTAiIHdpZHRoPSIxMDgwIiBoZWlnaHQ9IjE3MCIgcng9IjE2IiBmaWxsPSIjZThkY2M4IiBzdHJva2U9IiM4YTZkNGIiIHN0cm9rZS13aWR0aD0iMyIvPgogIDx0ZXh0IHg9Ijg0IiB5PSIxNDgiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgQXJpYWwiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzZjMxMjIiPldhdGNoIGZvbGRlciBhbmQgY29kZSBzbmFwc2hvdDwvdGV4dD4KICA8cmVjdCB4PSI4NCIgeT0iMTcwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjN2M2YTU4Ii8+CiAgPHJlY3QgeD0iODQwIiB5PSIxNzAiIHdpZHRoPSIxMjAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjYzk3YzVkIi8+CiAgPHJlY3QgeD0iOTc2IiB5PSIxNzAiIHdpZHRoPSIxNDAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjN2E5ZTdlIi8+CiAgPHJlY3QgeD0iODQiIHk9IjIyOCIgd2lkdGg9Ijc0MCIgaGVpZ2h0PSI0MCIgcng9IjgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzdjNmE1OCIvPgogIDxyZWN0IHg9Ijg0MCIgeT0iMjI4IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iI2Q4Y2FiNyIvPgogIDxyZWN0IHg9IjEwMzYiIHk9IjIyOCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iI2Q4Y2FiNyIvPgogIDxyZWN0IHg9IjYwIiB5PSIzMDQiIHdpZHRoPSI1MjAiIGhlaWdodD0iMzgwIiByeD0iMTYiIGZpbGw9IiNmOWY0ZWEiIHN0cm9rZT0iI2E4OTE3NSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHRleHQgeD0iODQiIHk9IjM0NCIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCBBcmlhbCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzNmMzEyMiI+UXVpY2sgbm90ZTwvdGV4dD4KICA8cmVjdCB4PSI4NCIgeT0iMzYyIiB3aWR0aD0iNDcyIiBoZWlnaHQ9IjIzOCIgcng9IjgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2I1OWQ4MSIvPgogIDxyZWN0IHg9Ijg0IiB5PSI2MTgiIHdpZHRoPSIxMzIiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjYzk3YzVkIi8+CiAgPHJlY3QgeD0iMjMwIiB5PSI2MTgiIHdpZHRoPSIxMzIiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjN2E5ZTdlIi8+CiAgPHJlY3QgeD0iNjIwIiB5PSIzMDQiIHdpZHRoPSI1MjAiIGhlaWdodD0iMzgwIiByeD0iMTYiIGZpbGw9IiNmOWY0ZWEiIHN0cm9rZT0iI2E4OTE3NSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHRleHQgeD0iNjQ0IiB5PSIzNDQiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgQXJpYWwiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzZjMxMjIiPlNhdmVkIGhpc3Rvcnk8L3RleHQ+CiAgPHJlY3QgeD0iNjQ0IiB5PSIzNjIiIHdpZHRoPSI0NzIiIGhlaWdodD0iMjg2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYjU5ZDgxIi8+CiAgPGxpbmUgeDE9IjY0NCIgeTE9IjQwOCIgeDI9IjExMTYiIHkyPSI0MDgiIHN0cm9rZT0iI2Q4Y2FiNyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGxpbmUgeDE9IjY0NCIgeTE9IjQ1NiIgeDI9IjExMTYiIHkyPSI0NTYiIHN0cm9rZT0iI2VmZTVkNiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGxpbmUgeDE9IjY0NCIgeTE9IjUwNCIgeDI9IjExMTYiIHkyPSI1MDQiIHN0cm9rZT0iI2VmZTVkNiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGxpbmUgeDE9IjY0NCIgeTE9IjU1MiIgeDI9IjExMTYiIHkyPSI1NTIiIHN0cm9rZT0iI2VmZTVkNiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGxpbmUgeDE9IjY0NCIgeTE9IjYwMCIgeDI9IjExMTYiIHkyPSI2MDAiIHN0cm9rZT0iI2VmZTVkNiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHJlY3QgeD0iNjAiIHk9IjY5NCIgd2lkdGg9IjEwODAiIGhlaWdodD0iMjIiIHJ4PSI4IiBmaWxsPSIjZDhjYWI3Ii8+CiAgPHRleHQgeD0iODQiIHk9IjcxMCIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCBBcmlhbCIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzRiNTU2MyI+UmVwcmVzZW50YXRpdmUgVUkgaWxsdXN0cmF0aW9uIGJhc2VkIG9uIHRoZSBpbXBsZW1lbnRlZCBsYXlvdXQ8L3RleHQ+Cjwvc3ZnPg==">
+        <figcaption>구현된 레이아웃을 기준으로 정리한 대표 화면 재현 이미지입니다. 제출용 HTML 내부에 base64로 직접 포함했습니다.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>특장점</h2>
+      <ul>
+        <li>하나의 프로그램 안에서 메모, 스크린샷, 코드 백업을 함께 관리할 수 있습니다.</li>
+        <li>Git을 잘 사용하지 않는 초보자도 변경 전 백업과 diff를 바로 확인할 수 있습니다.</li>
+        <li>별도 설치 과정 없이 EXE 하나로 실행할 수 있어 과제 제출과 시연에 유리합니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>한계점</h2>
+      <ul>
+        <li>폴링 기반 감시이므로 매우 큰 프로젝트에서는 비효율적일 수 있습니다.</li>
+        <li>바이너리 파일은 diff 기반 이력 관리가 어렵습니다.</li>
+        <li>변경 비교는 텍스트 파일 중심이며 Git 수준의 브랜치 관리 기능은 제공하지 않습니다.</li>
+        <li>현재 버전은 실시간 미리보기나 검색 기능이 없습니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Todo</h2>
+      <ul>
+        <li>파일 시스템 이벤트 기반 감시로 성능 개선</li>
+        <li>검색, 필터, 태그 히스토리 관리 기능 추가</li>
+        <li>저장된 diff와 메모를 앱 내부에서 미리보기</li>
+        <li>프로젝트별 분류와 압축 백업 기능 추가</li>
+        <li>실제 실행 화면 스크린샷을 자동 반영하는 보고서 생성 기능 추가</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+build/
+dist/
+
+src/snapnote_data/
+release/SnapNoteCodeUtility-*/
